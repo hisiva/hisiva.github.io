@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Siva Shanmugam Mariappan</title>
+  <meta name="description" content="Siva Shanmugam Mariappan, The University of Texas at San Antonio. Research software for behavioral experiments with large language models.">
+  <meta property="og:title" content="Siva Shanmugam Mariappan">
+  <meta property="og:description" content="Research software for behavioral experiments with large language models.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://hisiva.github.io/">
+  <link rel="canonical" href="https://hisiva.github.io/">
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f7f8f6;
+      --text: #1b2420;
+      --muted: #56625c;
+      --line: #d5dbd6;
+      --accent: #0b6148;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #131816;
+        --text: #e8ede9;
+        --muted: #a0ada6;
+        --line: #303a35;
+        --accent: #7fd1b0;
+      }
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+
+    .page {
+      max-width: 44rem;
+      margin: 0 auto;
+      padding: clamp(3rem, 10vw, 6.5rem) 1.5rem 3rem;
+    }
+
+    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
+
+    h1 {
+      margin: 0 0 0.75rem;
+      font: 600 clamp(2.25rem, 7vw, 3.5rem)/1.08 Georgia, "Times New Roman", serif;
+      letter-spacing: -0.02em;
+    }
+
+    h2 { margin: 0 0 1.25rem; font-size: 1.0625rem; color: var(--muted); }
+    h3 { margin: 0 0 0.5rem; font: 600 1.5rem/1.25 Georgia, "Times New Roman", serif; }
+    p { margin: 0 0 1rem; }
+
+    .affiliation { color: var(--muted); }
+    .intro { margin-top: 2rem; font-size: 1.25rem; line-height: 1.55; }
+
+    section {
+      margin-top: 3.5rem;
+      padding-top: 1.75rem;
+      border-top: 1px solid var(--line);
+    }
+
+    a { color: var(--accent); text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
+
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1.5rem;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    footer { margin-top: 4rem; color: var(--muted); font-size: 0.9375rem; }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header>
+      <h1>Siva Shanmugam Mariappan</h1>
+      <p class="affiliation">The University of Texas at San Antonio</p>
+      <p class="intro">Hi, I'm Siva. I build tools that help behavioral researchers use large language models to pilot their experiments.</p>
+    </header>
+
+    <main>
+      <section aria-labelledby="projects">
+        <h2 id="projects">Projects</h2>
+        <article>
+          <h3>SEDG: Synthetic Experimental Data Generator</h3>
+          <p>SEDG generates synthetic participant responses with cloud or local language models, so researchers can test stimuli, survey items and predictions before collecting data from people. It is open source and runs in the browser.</p>
+          <p>Created with Ashwin Malshe.</p>
+          <ul class="links">
+            <li><a href="https://synthstudy.vercel.app/">Open SEDG</a></li>
+            <li><a href="https://github.com/siva-insights/synthstudy.github.io">View the source code</a></li>
+          </ul>
+        </article>
+      </section>
+
+      <section aria-labelledby="elsewhere">
+        <h2 id="elsewhere">Find me elsewhere</h2>
+        <ul class="links">
+          <li><a href="https://github.com/siva-insights">GitHub</a></li>
+          <li><a href="https://orcid.org/0000-0001-8200-3579">ORCID</a></li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>© 2026 Siva Shanmugam Mariappan</footer>
+  </div>
+</body>
+</html>
