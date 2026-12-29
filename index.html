@@ -4,116 +4,174 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Siva Shanmugam Mariappan</title>
-  <meta name="description" content="Siva Shanmugam Mariappan, The University of Texas at San Antonio. Research software for behavioral experiments with large language models.">
+  <meta name="description" content="Siva Shanmugam Mariappan, Marketing PhD Candidate at The University of Texas at San Antonio. Research, teaching, service and workshop materials.">
   <meta property="og:title" content="Siva Shanmugam Mariappan">
-  <meta property="og:description" content="Research software for behavioral experiments with large language models.">
+  <meta property="og:description" content="Research, teaching, service and workshop materials.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://hisiva.github.io/">
   <link rel="canonical" href="https://hisiva.github.io/">
-  <style>
-    :root {
-      color-scheme: light dark;
-      --bg: #f7f8f6;
-      --text: #1b2420;
-      --muted: #56625c;
-      --line: #d5dbd6;
-      --accent: #0b6148;
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css?v=7">
+  <script>
+    // Anything marked "draft" or "draft-section" is hidden on the public site
+    // and shown when the page is opened anywhere else (your own computer).
+    if (location.hostname !== "hisiva.github.io") {
+      document.documentElement.classList.add("preview");
     }
-
-    @media (prefers-color-scheme: dark) {
-      :root {
-        --bg: #131816;
-        --text: #e8ede9;
-        --muted: #a0ada6;
-        --line: #303a35;
-        --accent: #7fd1b0;
-      }
-    }
-
-    * { box-sizing: border-box; }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font: 1.0625rem/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    }
-
-    .page {
-      max-width: 44rem;
-      margin: 0 auto;
-      padding: clamp(3rem, 10vw, 6.5rem) 1.5rem 3rem;
-    }
-
-    h1, h2, h3 { line-height: 1.2; text-wrap: balance; }
-
-    h1 {
-      margin: 0 0 0.75rem;
-      font: 600 clamp(2.25rem, 7vw, 3.5rem)/1.08 Georgia, "Times New Roman", serif;
-      letter-spacing: -0.02em;
-    }
-
-    h2 { margin: 0 0 1.25rem; font-size: 1.0625rem; color: var(--muted); }
-    h3 { margin: 0 0 0.5rem; font: 600 1.5rem/1.25 Georgia, "Times New Roman", serif; }
-    p { margin: 0 0 1rem; }
-
-    .affiliation { color: var(--muted); }
-    .intro { margin-top: 2rem; font-size: 1.25rem; line-height: 1.55; }
-
-    section {
-      margin-top: 3.5rem;
-      padding-top: 1.75rem;
-      border-top: 1px solid var(--line);
-    }
-
-    a { color: var(--accent); text-underline-offset: 0.2em; }
-    a:hover { text-decoration-thickness: 2px; }
-    a:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
-
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem 1.5rem;
-      margin: 0;
-      padding: 0;
-      list-style: none;
-    }
-
-    footer { margin-top: 4rem; color: var(--muted); font-size: 0.9375rem; }
-  </style>
+  </script>
 </head>
 <body>
-  <div class="page">
-    <header>
-      <h1>Siva Shanmugam Mariappan</h1>
-      <p class="affiliation">The University of Texas at San Antonio</p>
-      <p class="intro">Hi, I'm Siva. I build tools that help behavioral researchers use large language models to pilot their experiments.</p>
-    </header>
+  <a class="skip" href="#main">Skip to main content</a>
 
-    <main>
-      <section aria-labelledby="projects">
-        <h2 id="projects">Projects</h2>
-        <article>
-          <h3>SEDG: Synthetic Experimental Data Generator</h3>
-          <p>SEDG generates synthetic participant responses with cloud or local language models, so researchers can test stimuli, survey items and predictions before collecting data from people. It is open source and runs in the browser.</p>
-          <p>Created with Ashwin Malshe.</p>
-          <ul class="links">
-            <li><a href="https://synthstudy.vercel.app/">Open SEDG</a></li>
-            <li><a href="https://github.com/siva-insights/synthstudy.github.io">View the source code</a></li>
+  <header class="bar">
+    <div class="wide">
+      <a class="brand" href="#top">
+        <svg class="logo" viewBox="-2 -2 101.9 104" aria-hidden="true"><path d="M67.9 32.7Q63.6 32.7 63.6 29Q63.6 23.3 70 18.2Q76.4 13.1 85.2 9.9Q84.5 6.7 81.3 5Q78.1 3.3 73.4 3.3Q68.7 3.3 63.7 5.1Q58.7 6.8 54.2 10.1Q49.7 13.3 46.9 18.7Q44.1 24 44.1 30.4Q44.1 32.6 47.4 43.3Q50.7 54 50.7 61.1Q50.7 62.8 50.3 66.2Q54.5 65.7 56.3 65.7Q67 65.7 67 71.3Q67 73.3 65.8 74.6Q64.6 76 61.7 77.7Q60.9 77.2 60.9 76.7Q60.9 76.3 61.3 76Q64.6 74.1 64.6 72.2Q64.6 68.5 55.9 68.5Q52.7 68.5 49.7 68.9Q47.9 76 42.7 82.1Q37.6 88.2 31.3 92Q25 95.8 18.7 97.9Q12.3 100 7.5 100Q0 100 0 95.6Q0 89.4 7.7 83.1Q15.4 76.8 26.1 72.6Q36.7 68.4 47 66.6Q47.4 63.5 47.4 61.6Q47.4 56.9 43.9 46.8Q40.5 36.7 40.5 29.4Q40.5 22.2 46.2 14.9Q51.9 7.7 59.8 3.9Q67.7 0 74.8 0Q85.9 0 87 9.4Q93.2 7.4 95.4 7.4Q97.6 7.4 97.7 7.6Q97.9 7.7 97.9 8.8Q97.9 9.9 96.9 10.3Q92 10.5 87.1 11.7Q86.9 20.6 80.4 26.7Q73.9 32.7 67.9 32.7ZM4.3 92.8Q4.3 96 10.7 96Q19.6 96 30.7 89.6Q36.1 86.5 40.4 81.2Q44.8 75.9 46.4 69.3Q37 70.9 27.6 74.3Q18.2 77.7 11.2 82.7Q4.3 87.8 4.3 92.8ZM67.1 28.3Q67.1 30.4 69.3 30.4Q73.5 30.4 79.4 24.8Q85.3 19.1 85.4 12.2Q77.7 14.7 72.4 19Q67.1 23.3 67.1 28.3Z"/></svg>
+        <span>Siva Shanmugam Mariappan</span>
+      </a>
+      <nav aria-label="Main">
+        <a href="research/index.html">Research</a>
+        <a href="teaching/index.html">Teaching</a>
+        <a href="service/index.html">Service</a>
+        <a class="draft" href="workshops/index.html">Workshops</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- HERO -->
+    <div class="wide hero" id="top">
+      <div class="facts">
+        <p>Marketing Researcher &amp; Educator</p>
+        <p class="status">Open to research collaborations</p>
+        <p>San Antonio, Texas · <time id="clock">local time</time></p>
+      </div>
+      <h1 class="name"><span>Siva</span><span>Mariappan</span></h1>
+      <div class="hero-foot">
+        <ul class="icons" aria-label="Profiles and email">
+            <li><a href="mailto:sivashanmugam.mariappan@utsa.edu" aria-label="Email" title="Email"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4h20a1 1 0 0 1 1 1v.6l-11 7-11-7V5a1 1 0 0 1 1-1Zm-1 4 11 7 11-7v11a1 1 0 0 1-1 1H2a1 1 0 0 1-1-1V8Z"/></svg></a></li>
+            <li><a href="https://www.linkedin.com/in/siva-shanmugam/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></a></li>
+            <li><a href="https://scholar.google.com/citations?user=S9gWiWcAAAAJ&amp;hl=en" aria-label="Google Scholar" title="Google Scholar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.242 13.769L0 9.5 12 0l12 9.5-5.242 4.269C17.548 11.249 14.978 9.5 12 9.5c-2.977 0-5.548 1.748-6.758 4.269zM12 10a7 7 0 1 0 0 14 7 7 0 0 0 0-14z"/></svg></a></li>
+            <li><a href="https://orcid.org/0000-0001-8200-3579" aria-label="ORCID" title="ORCID"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947s-.422.947-.947.947a.95.95 0 0 1-.947-.947c0-.525.422-.947.947-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.025-5.325 5.025h-3.919V7.416zm1.444 1.303v7.444h2.297c3.272 0 4.022-2.484 4.022-3.722 0-2.016-1.284-3.722-4.097-3.722h-2.222z"/></svg></a></li>
+            <li><a href="https://github.com/siva-insights" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a></li>
           </ul>
-        </article>
-      </section>
+        <div class="intro"><img class="avatar" src="images/avatar.jpg?v=2" width="480" height="480" alt="Siva Shanmugam Mariappan"><p><strong>Marketing PhD Candidate</strong><br>The University of Texas at San Antonio</p></div>
+      </div>
+    </div>
 
-      <section aria-labelledby="elsewhere">
-        <h2 id="elsewhere">Find me elsewhere</h2>
-        <ul class="links">
-          <li><a href="https://github.com/siva-insights">GitHub</a></li>
-          <li><a href="https://orcid.org/0000-0001-8200-3579">ORCID</a></li>
+    <!-- ABOUT -->
+    <section id="about">
+      <div class="wrap split">
+        <p class="label">About</p>
+        <div>
+          <p class="statement">I’m curious about how human behavior changes across contexts. Drawing on my background in engineering and psychology, I explore the questions that fascinate me most, with the hope of contributing to a more balanced society.</p>
+          <div class="actions">
+            <a class="button" href="research/index.html">My research</a>
+            <a class="arrow" href="teaching/index.html">Teaching</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SELECTED WORK -->
+    <section id="work" style="padding-top:0">
+      <div class="wrap split">
+        <p class="label">Selected work</p>
+        <ul class="rows">
+          <li><a href="https://synthstudy.vercel.app/"><h3>SEDG</h3><p class="meta">Synthetic Experimental Data Generator · research software</p><p class="year">2026</p></a></li>
+          <li><a href="https://siva-insights.github.io/lasda/"><h3>LASDA</h3><p class="meta">LLM Assisted Systematic Data Analysis · research software</p><p class="year">2026</p></a></li>
+          <li><a href="research/index.html"><h3>Working papers</h3><p class="meta">Individual differences across marketplace contexts, and AI in teaching and research</p><p class="year">2021–2026</p></a></li>
         </ul>
-      </section>
-    </main>
+      </div>
+    </section>
 
-    <footer>© 2026 Siva Shanmugam Mariappan</footer>
-  </div>
+    <!-- EDUCATION, EXPERIENCE AND CONTACT -->
+    <section class="night">
+      <div class="wrap split" id="education">
+        <p class="label">Education</p>
+        <ul class="timeline">
+            <li>
+              <span class="mark"><img src="images/logos/ut-san-antonio.svg" alt=""></span>
+              <div><h3>PhD, Marketing</h3><p>The University of Texas at San Antonio</p></div>
+              <p class="year">2027</p>
+            </li>
+            <li>
+              <span class="mark"><img src="images/logos/liba.png" alt=""></span>
+              <div><h3>PGDM, Marketing &amp; Business Analytics</h3><p>Loyola Institute of Business Administration</p></div>
+              <p class="year">2021</p>
+            </li>
+            <li>
+              <span class="mark"><img src="images/logos/university-of-madras.png" alt=""></span>
+              <div><h3>MSc, Psychology</h3><p>University of Madras</p></div>
+              <p class="year">2020</p>
+            </li>
+            <li>
+              <span class="mark"><img src="images/logos/ceg.png" alt=""></span>
+              <div><h3>BE, Industrial Engineering</h3><p>College of Engineering Guindy, Anna University</p></div>
+              <p class="year">2017</p>
+            </li>
+          </ul>
+      </div>
+      <div class="wrap split" id="experience">
+        <p class="label">Experience</p>
+        <ul class="timeline">
+            <li>
+              <span class="mark"><img src="images/logos/lynk.png" alt=""></span>
+              <div><h3>Presales Analyst</h3><p>Lynk Global</p></div>
+              <p class="year">2022</p>
+            </li>
+            <li>
+              <span class="mark"><img src="images/logos/oyo.svg" alt=""></span>
+              <div><h3>Partner Engagement Intern</h3><p>OYO</p></div>
+              <p class="year">2020</p>
+            </li>
+            <li>
+              <span class="mark"><img src="images/logos/apollo-tyres.png" alt=""></span>
+              <div><h3>Graduate Engineer Trainee</h3><p>Apollo Tyres</p></div>
+              <p class="year">2017</p>
+            </li>
+          </ul>
+      </div>
+      <div class="wrap split contact" id="contact">
+        <p class="label">Contact</p>
+        <div>
+          <p class="meta">For questions about research, teaching or workshops, or to discuss a collaboration, please email me.</p>
+          <a class="email" href="mailto:sivashanmugam.mariappan@utsa.edu">sivashanmugam.mariappan@utsa.edu</a>
+          <ul class="links" aria-label="Profiles">
+            <li><a href="https://www.linkedin.com/in/siva-shanmugam/">LinkedIn</a></li>
+            <li><a href="https://scholar.google.com/citations?user=S9gWiWcAAAAJ&amp;hl=en">Google Scholar</a></li>
+            <li><a href="https://orcid.org/0000-0001-8200-3579">ORCID</a></li>
+            <li><a href="https://github.com/siva-insights">GitHub</a></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Siva Shanmugam Mariappan</p>
+      <p>Last updated <span id="updated">December 2026</span></p>
+    </div>
+  </footer>
+
+  <script>
+    // Month and year this page was last published, reported by the web server.
+    const updated = new Date(document.lastModified);
+    if (!isNaN(updated)) {
+      document.getElementById("updated").textContent =
+        updated.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+    }
+    // The time in San Antonio, as in the top row
+    const clock = document.getElementById("clock");
+    const tick = () => { clock.textContent = new Date().toLocaleTimeString("en-US", { timeZone: "America/Chicago", hour: "numeric", minute: "2-digit" }); };
+    tick(); setInterval(tick, 30000);
+    // A thin line under the top bar once the page scrolls
+    const bar = document.querySelector(".bar");
+    addEventListener("scroll", () => bar.classList.toggle("scrolled", scrollY > 8), { passive: true });
+  </script>
 </body>
 </html>
