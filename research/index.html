@@ -12,7 +12,7 @@
   <link rel="canonical" href="https://hisiva.github.io/research/">
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
   <link rel="preload" href="../fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="../style.css?v=16">
+  <link rel="stylesheet" href="../style.css?v=18">
   <script>
     // Anything marked "draft" or "draft-section" is hidden on the public site
     // and shown when the page is opened anywhere else (your own computer).
@@ -47,6 +47,12 @@
     </div>
     <section class="tight">
       <div class="wrap">
+        <div class="tabs" role="tablist" aria-label="Research">
+          <button type="button" role="tab" id="tab-tools" aria-controls="panel-tools" aria-selected="true">Research tools</button>
+          <button type="button" role="tab" id="tab-working" aria-controls="panel-working" aria-selected="false" tabindex="-1">Working papers</button>
+          <button type="button" role="tab" id="tab-conference" aria-controls="panel-conference" aria-selected="false" tabindex="-1">Conference papers</button>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-tools" aria-labelledby="tab-tools">
         <div class="tools" aria-roledescription="carousel" aria-label="Research tools">
           <button type="button" class="tool-nav prev" aria-label="Previous tool">&lsaquo;</button>
           <article class="feature" aria-roledescription="slide" aria-label="1 of 2">
@@ -78,12 +84,9 @@
           <button type="button" class="tool-nav next" aria-label="Next tool">&rsaquo;</button>
           <p class="tool-count" aria-live="polite">1 of 2</p>
         </div>
-      </div>
-    </section>
-    <section class="tight">
-      <div class="wrap split">
-        <p class="label">Working papers</p>
-        <ul class="papers">
+        </div>
+        <div class="panel" role="tabpanel" id="panel-working" aria-labelledby="tab-working" hidden>
+          <ul class="papers">
           <li>
             <h3><a href="https://doi.org/10.21203/rs.3.rs-11777113/v1">Evaluating Cognitive Traps for Detecting AI Agents in Online Surveys</a></h3>
             <p>Ashwin Malshe, <strong>Siva Shanmugam Mariappan</strong></p>
@@ -110,12 +113,9 @@
             <p class="meta">SSRN, 2026</p>
           </li>
         </ul>
-      </div>
-    </section>
-    <section class="tight">
-      <div class="wrap split">
-        <p class="label">Conference papers</p>
-        <div>
+          <p class="more"><a href="https://scholar.google.com/citations?user=S9gWiWcAAAAJ&amp;hl=en">See my Google Scholar profile</a></p>
+        </div>
+        <div class="panel" role="tabpanel" id="panel-conference" aria-labelledby="tab-conference" hidden>
           <ul class="papers">
           <li>
             <h3><a href="https://doi.org/10.1109/confluence51648.2021.9377121">A Multi-Criteria Decision-Making Approach for Selection of Brand Ambassadors Using Machine Learning Algorithm</a></h3>
@@ -162,6 +162,27 @@
   </footer>
 
   <script>
+    // Research tools, working papers, conference papers: one tab at a time (also from the address: #working, #conference)
+    const tabs = [...document.querySelectorAll('[role="tab"]')];
+    function openTab(tab, focus) {
+      tabs.forEach((t) => {
+        const on = t === tab;
+        t.setAttribute("aria-selected", on); t.tabIndex = on ? 0 : -1;
+        document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) tab.focus();
+      history.replaceState(null, "", "#" + tab.id.replace("tab-", ""));
+    }
+    tabs.forEach((t, i) => {
+      t.addEventListener("click", () => openTab(t));
+      t.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowRight") openTab(tabs[(i + 1) % tabs.length], true);
+        if (e.key === "ArrowLeft") openTab(tabs[(i - 1 + tabs.length) % tabs.length], true);
+      });
+    });
+    const asked = document.getElementById("tab-" + location.hash.slice(1));
+    if (asked) openTab(asked);
+
     // Tools: one at a time; the < > buttons (or the arrow keys) move between them.
     const tools = document.querySelector(".tools");
     const slides = [...tools.querySelectorAll(".feature")];
