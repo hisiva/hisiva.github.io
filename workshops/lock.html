@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Lock a workshop file</title>
+  <link rel="stylesheet" href="../style.css?v=14">
+  <style>
+    .lock { max-width: 36rem; margin: 4rem auto; padding: 0 1.5rem; }
+    .lock label { display: block; margin-top: 1.25rem; font-weight: 600; }
+    .lock input { display: block; width: 100%; margin-top: 0.375rem; padding: 0.625rem 0.75rem; border: 1px solid var(--rule); border-radius: 0.5rem; font: inherit; }
+    .lock .button { margin-top: 1.5rem; border: 0; cursor: pointer; }
+    #lockNote { margin-top: 1rem; }
+  </style>
+</head>
+<body>
+  <main class="lock">
+    <h1 class="item-title">Lock a workshop file</h1>
+    <p class="meta" style="margin-top:0.5rem">For Siva only. Choose the workshop's ZIP and type the download password. This page locks the file here,
+      on your computer (nothing is sent anywhere), and saves the locked copy, ending in .locked. Put that copy in the workshops
+      folder; never put the unlocked ZIP there.</p>
+    <form id="lockForm">
+      <label for="lockFile">Workshop file (ZIP)</label>
+      <input type="file" id="lockFile" required>
+      <label for="lockPass">Download password</label>
+      <input type="password" id="lockPass" autocomplete="new-password" required>
+      <label for="lockPass2">The password again</label>
+      <input type="password" id="lockPass2" autocomplete="new-password" required>
+      <button type="submit" class="button">Lock and save</button>
+      <p id="lockNote" role="status"></p>
+    </form>
+  </main>
+  <script src="unlock.js"></script>
+  <script>
+    document.getElementById("lockForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const file = document.getElementById("lockFile").files[0], p1 = document.getElementById("lockPass").value,
+            p2 = document.getElementById("lockPass2").value, note = document.getElementById("lockNote");
+      if (!file) { note.textContent = "Choose the file first."; return; }
+      if (p1 !== p2) { note.textContent = "The two passwords are not the same."; return; }
+      if (p1.length < 8) { note.textContent = "Use a password of at least 8 characters."; return; }
+      note.textContent = "Locking…";
+      const locked = await lockBytes(new Uint8Array(await file.arrayBuffer()), p1);
+      const check = await unlockBytes(locked, p1);   // the locked copy opens with this password
+      if (check.length !== file.size) { note.textContent = "Something went wrong; please try again."; return; }
+      saveFile(locked, file.name + ".locked");
+      note.textContent = `Saved ${file.name}.locked (${(locked.length / 1048576).toFixed(1)} MB). Put it in the workshops folder.`;
+    });
+  </script>
+</body>
+</html>
